@@ -812,7 +812,7 @@ dialog::backdrop {
   .intro .button { font-size: 15px; min-height: 48px; }
   h2, .month h2 { font-size: 10.4vw; }
   .contents h2, .month h2 { margin-bottom: 6.5vw; }
-  .month { padding-block: 18vw; }
+  .month { padding-block: 18vw 12vw; }
   .weeks { --col: 24vw; --indent: 0px; }
   summary { font-size: 4.15vw; padding-block: 3vw; }
   .week { font-size: clamp(12px, 2.55vw, 14px); padding: .66em .82em; }

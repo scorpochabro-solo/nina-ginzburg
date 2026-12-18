@@ -386,14 +386,16 @@ nav a[aria-current]::after {
   .brand { font-size: 14px; padding-inline: 14px; gap: 8px; }
   .masthead .profile { font-size: 13px; gap: 5px; }
 }
+@media (max-width: 384px) {
+  .masthead .brand { padding-inline: 10px; font-size: 13px; }
+}
 @media (max-width: 370px) {
   .masthead .mini .icon { display: none; }
   .masthead .mini { padding-inline: 9px; }
   .masthead:not(.scrolled) .profile { padding-inline: 5px; font-size: 12px; }
-  .masthead .brand { padding-inline: 10px; font-size: 13px; }
 }
-@media (max-width: 320px) {
-  .masthead .monogram { display: none; }
+@media (max-width: 334px) {
+  .masthead .brand { padding-inline: 8px; gap: 6px; font-size: 12px; }
 }
 
 @media (orientation: landscape) and (max-height: 575px) {

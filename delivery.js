@@ -20,7 +20,7 @@
   if (!tags.has('utm_source')) {
     const host = document.referrer ? new URL(document.referrer).hostname : '';
     const sources = {
-      'instagram.com':'instagram', 't.me':'telegram', 'telegram.org':'telegram',
+      't.me':'telegram', 'telegram.org':'telegram',
       'telegram.me':'telegram', 'vk.com':'vk', 'vk.ru':'vk', 'vk.me':'vk',
       'tiktok.com':'tiktok', 'youtube.com':'youtube', 'youtu.be':'youtube',
       'facebook.com':'facebook', 'threads.com':'threads', 'threads.net':'threads',

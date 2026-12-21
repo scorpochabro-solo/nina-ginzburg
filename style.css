@@ -91,7 +91,7 @@ img { display: block; width: 100%; height: auto; user-select: none; -webkit-user
 }
 .skip:focus { top: 10px; }
 .inset { margin-inline: var(--edge); }
-.button, .round, .brand, .profile, .inline-pdf, .back, nav a, .menu {
+.button, .round, .brand, .inline-pdf, .back, nav a, .menu {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -166,10 +166,8 @@ nav a[aria-current]::after {
   border-radius: 50%;
   order: -1;
 }
-.top-action { margin-left: auto; display: flex; gap: 12px; }
-.profile { padding-inline: 1.05em; }
-.profile .icon, .inline-pdf .icon, .back .icon { width: 1.05em; height: 1.05em; }
-.top-action .profile { border: 1px solid #c8c8c8; }
+.top-action { margin-left: auto; display: flex; }
+.inline-pdf .icon, .back .icon { width: 1.05em; height: 1.05em; }
 .masthead:not(.scrolled) .mini, .menu { display: none; }
 
 /* Фотолента и заголовок */
@@ -351,7 +349,6 @@ nav a[aria-current]::after {
 @media (max-width: 960px) {
   .masthead { padding-inline: calc(var(--gutter) + 1.3vw); }
   .masthead .brand { position: static; translate: 0 0; }
-  .masthead.scrolled .profile { display: none; }
   .masthead .mini { display: flex; padding-inline: 15px; gap: 10px; }
   .menu {
     display: flex;
@@ -381,10 +378,8 @@ nav a[aria-current]::after {
   .menu-open nav { display: flex; }
 }
 @media (max-width: 560px) {
-  .masthead:not(.scrolled) .profile { display: flex; border: 0; }
   .masthead .mini { font-size: 13px; padding-inline: 14px; gap: 10px; }
   .brand { font-size: 14px; padding-inline: 14px; gap: 8px; }
-  .masthead .profile { font-size: 13px; gap: 5px; }
 }
 @media (max-width: 384px) {
   .masthead .brand { padding-inline: 10px; font-size: 13px; }
@@ -392,7 +387,6 @@ nav a[aria-current]::after {
 @media (max-width: 370px) {
   .masthead .mini .icon { display: none; }
   .masthead .mini { padding-inline: 9px; }
-  .masthead:not(.scrolled) .profile { padding-inline: 5px; font-size: 12px; }
 }
 @media (max-width: 334px) {
   .masthead .brand { padding-inline: 8px; gap: 6px; font-size: 12px; }
@@ -401,7 +395,6 @@ nav a[aria-current]::after {
 @media (orientation: landscape) and (max-height: 575px) {
   :root { --head: 56px; }
   .masthead:not(.scrolled) .mini { display: flex; }
-  .masthead .top-action .profile { display: none; }
   .hero { height: max(252px, 100svh - var(--head) - var(--gutter)); }
 }
 @container edition (max-height: 470px) and (aspect-ratio > 1.15) {
@@ -429,7 +422,6 @@ nav a[aria-current]::after {
 }
 @media (max-width: 720px) and (max-height: 550px) and (orientation: portrait) {
   .masthead:not(.scrolled) .mini { display: flex; }
-  .masthead .top-action .profile { display: none; }
 }
 
 /* Вступление */
@@ -661,7 +653,6 @@ details p {
 .bio h2 { font-size: 5.75vw; color: var(--lime); margin-left: -.055em; margin-bottom: .45em; }
 .bio p { font-size: clamp(17px, 1.42vw, 32px); line-height: 1.36; letter-spacing: -.029em; max-width: 27em; }
 .bio p + p { margin-top: .9em; }
-.bio .button { margin-top: clamp(30px, 3.3vw, 84px); }
 .portrait { background: var(--grey); }
 .author-photo {
   position: absolute;
@@ -697,8 +688,30 @@ details p {
 footer { position: relative; padding-block: clamp(26px, 2.6vw, 66px) max(env(safe-area-inset-bottom), 3vw); }
 footer::before { content: ''; position: absolute; top: 0; inset-inline: var(--edge); height: 1px; background: #666; }
 footer .brand { padding: 0; }
-footer .profile { position: absolute; left: 50%; translate: -50% 0; }
 footer .back { border: 1px solid #666; padding-inline: 1.2em; }
+.guide-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px 16px;
+}
+.guide-footer .brand { justify-self: start; }
+.guide-footer .back { justify-self: end; }
+.privacy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--silver);
+  font-size: clamp(14px, 1vw, 18px);
+  text-decoration: underline;
+  text-decoration-color: #777;
+  text-underline-offset: .26em;
+}
+.privacy-link:is(:hover, :focus-visible) { color: var(--lime); text-decoration-color: currentColor; }
+@media (max-width: 700px) {
+  .guide-footer { grid-template-columns: 1fr auto; }
+  .guide-footer .back { grid-area: 1 / 2; }
+  .privacy-link { grid-column: 1 / -1; justify-self: start; }
+}
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -834,7 +847,6 @@ dialog::backdrop {
   .inline-pdf { font-size: 14px; }
   footer { padding-inline: 6vw; padding-bottom: max(23px,env(safe-area-inset-bottom)); }
   footer::before { inset-inline: 6vw; }
-  footer .profile { display: none; }
   footer .back { font-size: 13px; }
 }
 @media (max-width: 590px) {
@@ -872,8 +884,8 @@ dialog::backdrop {
 
 /* Движение следует прокрутке. Не перехватываем колесо или вертикальные жесты. */
 @media (hover: hover) {
-  .profile:hover, nav a:hover::before, .back:hover, .outline:hover, .scroll:hover .icon, summary:hover .week { background: var(--lime); color: black; }
-  .profile:hover .icon, .inline-pdf:hover .icon, .chapter:hover .chapter-top .icon { translate: 2px -2px; }
+  nav a:hover::before, .back:hover, .outline:hover, .scroll:hover .icon, summary:hover .week { background: var(--lime); color: black; }
+  .inline-pdf:hover .icon, .chapter:hover .chapter-top .icon { translate: 2px -2px; }
   .back:hover .icon { translate: 0 -3px; }
   .button:not(.outline):hover { background: white; }
   .masthead .button:hover { background: black; color: white; }

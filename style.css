@@ -696,21 +696,29 @@ footer .back { border: 1px solid #666; padding-inline: 1.2em; }
 }
 .guide-footer .brand { justify-self: start; }
 .guide-footer .back { justify-self: end; }
-.privacy-link {
+.footer-links { display: flex; flex-wrap: wrap; column-gap: clamp(24px, 2.5vw, 48px); }
+.privacy-link, .studio-credit {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--silver);
   font-size: clamp(14px, 1vw, 18px);
+}
+.studio-credit { gap: .28em; }
+.studio-credit span { color: var(--lime); }
+.privacy-link, .studio-credit span {
   text-decoration: underline;
   text-decoration-color: #777;
   text-underline-offset: .26em;
 }
-.privacy-link:is(:hover, :focus-visible) { color: var(--lime); text-decoration-color: currentColor; }
-@media (max-width: 700px) {
+.privacy-link:is(:hover, :focus-visible), .studio-credit:is(:hover, :focus-visible) span {
+  color: var(--lime);
+  text-decoration-color: currentColor;
+}
+@media (max-width: 860px) {
   .guide-footer { grid-template-columns: 1fr auto; }
   .guide-footer .back { grid-area: 1 / 2; }
-  .privacy-link { grid-column: 1 / -1; justify-self: start; }
+  .guide-footer > :is(.footer-links, .studio-credit) { grid-column: 1 / -1; justify-self: start; }
 }
 html:has(dialog[open]) {
   overflow: hidden;

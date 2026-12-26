@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&utm_id&gclid&yclid&fbclid
+Sitemap: https://ginzburg.media/sitemap.xml

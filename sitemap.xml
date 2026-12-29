@@ -3,13 +3,17 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ginzburg.media/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://ginzburg.media/assets/cover.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://ginzburg.media/assets/nina-7123.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://ginzburg.media/plan.html</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://ginzburg.media/guide.pdf</loc>

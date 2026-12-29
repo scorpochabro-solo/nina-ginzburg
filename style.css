@@ -584,6 +584,7 @@ nav a[aria-current]::after {
 /* Упражнения по неделям */
 .month { padding-block: clamp(84px, 8.6vw, 212px); }
 .month h2 { font-size: clamp(42px, 5vw, 114px); }
+.month h2 a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
 .weeks { --col: 24vw; --indent: clamp(6px, .75vw, 20px); }
 .weeks details { border-top: 1px solid #b6b6b6; }
 .weeks details:last-child { border-bottom: 1px solid #b6b6b6; }
